@@ -1,0 +1,146 @@
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('../../assets/fonts/space-grotesk.woff2') format('woff2');
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist Sans';
+  src: url('../../assets/fonts/geist.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('../../assets/fonts/geist-mono.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  font: 16px/1.5 'Geist Sans', system-ui, sans-serif;
+  color: #f2f4fa;
+  background: #000;
+  --muted: #a6adba;
+  --line: #2c3039;
+  --hexagon: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+main { max-width: 1120px; margin: auto; padding: clamp(1rem, 4vw, 2.5rem); }
+h1, h2, h3, p { margin: 0; }
+h1 { font: 700 clamp(2rem, 5vw, 3rem)/1.15 'Space Grotesk', sans-serif; }
+h2 { font-size: 1.2rem; margin-bottom: .65rem; }
+h3 { font-size: 1rem; margin-bottom: .5rem; }
+
+.header {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, auto);
+  align-items: start;
+  gap: 1rem;
+}
+
+.actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem;
+}
+
+.brand { display: flex; align-items: center; gap: .5rem; }
+.brand img { width: clamp(2.25rem, 6vw, 3.5rem); height: auto; }
+.free-space {
+  min-width: 0;
+  max-width: min(33vw, 20rem);
+  margin: 0;
+  text-align: right;
+}
+
+.free-space dt, .free-space-volume { color: var(--muted); font-size: .85rem; }
+.free-space dd { margin: 0; }
+#free-space-value { font-size: clamp(1.1rem, 3vw, 1.65rem); font-weight: 700; font-variant-numeric: tabular-nums; }
+.free-space-volume { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.status { color: var(--muted); margin: 1.25rem 0; overflow-wrap: anywhere; }
+.status[data-warning="true"] { color: #ffce7a; }
+.muted { color: var(--muted); }
+.path, .item-path, #issues li { overflow-wrap: anywhere; }
+section { border-top: 1px solid var(--line); margin-top: 1.35rem; padding-top: 1rem; }
+
+button {
+  color: inherit;
+  background: #171b24;
+  border: 1px solid #414857;
+  border-radius: .45rem;
+  padding: .55rem .8rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) { background: #252d3e; }
+button:disabled { opacity: .5; cursor: default; }
+button:focus-visible { outline: 2px solid #a8c5ff; outline-offset: 2px; }
+
+.capacity, .legend, .details-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: .55rem;
+}
+
+.capacity { margin: .75rem 0 0; }
+.capacity div { background: #11141b; padding: .65rem .85rem; border-radius: .45rem; }
+.capacity dt { color: var(--muted); font-size: .9rem; }
+.capacity dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+#free-space-value, .capacity dd, .legend-value, .item-size { font-family: 'Geist Mono', monospace; }
+
+.blocks {
+  --hex-pitch: 14px;
+  --hex-offset: calc(var(--hex-pitch) / 2);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, var(--hex-pitch));
+  grid-auto-rows: 11px;
+  margin-block: 1rem;
+  padding-inline-end: var(--hex-offset);
+  padding-block-end: 3px;
+}
+
+.block, .swatch { background-color: var(--color); clip-path: var(--hexagon); }
+.block { width: 12px; height: 14px; }
+.block--offset { translate: var(--hex-offset); }
+.swatch { width: .75rem; height: .875rem; }
+.photos { --color: #f173ab; }
+.videos { --color: #a591ff; }
+.audio { --color: #4cd2de; }
+.documents { --color: #ffc96d; }
+.games { --color: #fa7f65; }
+.programs { --color: #6e9dff; }
+.config { --color: #98a6bf; }
+.ai { --color: #d5f073; }
+.downloads { --color: #4fde95; }
+.other { --color: #bb8870; }
+.free { --color: #282e3a; }
+.unallocated { --color: #687687; }
+
+.legend { margin: 0; padding: 0; list-style: none; }
+.legend-row {
+  display: grid;
+  grid-template-columns: .75rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .5rem;
+  width: 100%;
+  text-align: left;
+  font-size: .88rem;
+  padding: .45rem .55rem;
+}
+
+.legend button[aria-expanded="true"] { border-color: #a8c5ff; }
+.legend-value, .item-size { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.details-columns { gap: 1rem; }
+.details-columns ol { padding-left: 1.75rem; margin: 0; }
+.details-columns li { border-bottom: 1px solid var(--line); padding-block: .35rem; }
+.item-size { display: block; font-size: .85rem; }

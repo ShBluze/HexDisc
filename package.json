@@ -1,0 +1,27 @@
+{
+  "name": "hexdisc",
+  "productName": "HexDisc",
+  "desktopName": "org.hexdisc.app.desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Read-only disk space analyzer for Linux and Windows",
+  "author": "HexDisc",
+  "main": "src/main/index.js",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "make": "electron-builder --publish never",
+    "make:linux": "npm run make -- --linux --x64 && node scripts/package-deb.js",
+    "make:windows": "npm run make -- --win --x64"
+  },
+  "dependencies": {
+    "koffi": "3.3.8"
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0"
+  }
+}

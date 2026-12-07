@@ -1,0 +1,27 @@
+appId: org.hexdisc.app
+productName: HexDisc
+asar: false
+npmRebuild: false
+files:
+  - src/**
+  - assets/**
+linux:
+  executableName: hexdisc
+  icon: assets/icons/hexdisc.png
+  category: Utility
+  syncDesktopName: true
+  target:
+    - AppImage
+appImage:
+  artifactName: HexDisc-${version}-Linux-x64.${ext}
+win:
+  icon: assets/icons/hexdisc.ico
+  target:
+    - nsis
+    - portable
+nsis:
+  artifactName: HexDisc-${version}-Windows-${arch}-Setup.${ext}
+  oneClick: false
+  perMachine: false
+portable:
+  artifactName: HexDisc-${version}-Windows-${arch}-Portable.${ext}

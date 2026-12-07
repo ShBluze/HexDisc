@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+    <title>HexDisc</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="renderer.js"></script>
+  </head>
+  <body>
+    <main>
+      <header class="header">
+        <div class="brand">
+          <img src="../../assets/icons/hexdisc.png" width="56" height="56" alt="">
+          <h1>HexDisc</h1>
+        </div>
+        <dl class="free-space">
+          <dt>Espacio libre</dt>
+          <dd id="free-space-value">—</dd>
+          <dd id="free-space-volume" class="free-space-volume">Volumen del sistema</dd>
+        </dl>
+        <div class="actions">
+          <button id="choose-file" type="button">Elegir archivo</button>
+          <button id="choose-folder" type="button">Elegir carpeta</button>
+          <button id="cancel" type="button" hidden>Cancelar</button>
+        </div>
+      </header>
+
+      <p id="status" class="status" role="status">Selecciona un archivo o una carpeta para escanear su volumen.</p>
+
+      <section id="volume" hidden aria-labelledby="volume-heading">
+        <h2 id="volume-heading">Volumen</h2>
+        <p id="mount-point" class="path"></p>
+        <p id="scan-root" class="muted" hidden></p>
+        <dl class="capacity">
+          <div><dt>Capacidad total</dt><dd id="total"></dd></div>
+          <div><dt>Usada</dt><dd id="used"></dd></div>
+          <div><dt>Disponible</dt><dd id="available"></dd></div>
+        </dl>
+      </section>
+
+      <section id="breakdown" hidden aria-labelledby="breakdown-heading">
+        <h2 id="breakdown-heading">Distribución del espacio</h2>
+        <p id="chart-note" class="muted" hidden></p>
+        <div id="grid" class="blocks" aria-hidden="true"></div>
+        <ul id="legend" class="legend" aria-label="Categorías y porcentajes sobre la capacidad total"></ul>
+      </section>
+
+      <section id="details" hidden aria-labelledby="details-heading">
+        <h2 id="details-heading" tabindex="-1"></h2>
+        <div class="details-columns">
+          <div><h3>Archivos más grandes</h3><ol id="largest-files"></ol></div>
+          <div><h3>Carpetas más grandes</h3><ol id="largest-folders"></ol></div>
+        </div>
+      </section>
+
+      <section id="issues" hidden aria-labelledby="issues-heading">
+        <h2 id="issues-heading">Límites del escaneo</h2>
+        <ul id="issue-list"></ul>
+      </section>
+    </main>
+  </body>
+</html>

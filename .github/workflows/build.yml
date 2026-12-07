@@ -1,0 +1,41 @@
+name: Build HexDisc
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            platform: linux
+          - os: windows-latest
+            platform: windows
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install packages
+        run: npm ci
+      - name: Run volume and scan tests
+        run: npm test
+      - name: Build installers and portable applications
+        run: npm run make:${{ matrix.platform }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HexDisc-${{ matrix.platform }}-x64
+          if-no-files-found: error
+          path: |
+            dist/*.deb
+            dist/*.AppImage
+            dist/*.exe
